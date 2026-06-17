@@ -24,7 +24,7 @@ contains
         implicit none
         setup_global%di = 14.0_dp; setup_global%nlp = 50.0_dp; setup_global%z0= 99.5_dp
         setup_global%alfa = 0.0_dp; setup_global%beta = 0.0_dp; setup_global%gamma= 99.5_dp
-        setup_global%phi=0.0_dp; setup_global%np=500
+        setup_global%phi=0.0_dp; setup_global%np=50
     end subroutine leer_parametros_simulacion
 
     subroutine numero_azar(rc,k)
@@ -368,9 +368,10 @@ contains
         close(40)
     end subroutine fila_ronchigrama_simulado_bin
 
-    subroutine fila_diam_ronchigrama_simulado_cos(rc,k,NomArc)
+    subroutine fila_diam_ronchigrama_simulado_cos(rc,k,NomArc,val_sim)
         real(dp), intent(in) :: rc, k
         character(len=20), intent(in) :: NomArc
+        real(dp), intent(inout) :: val_sim(:,:)
         real(dp) :: delta,sdi,c,x,y,ra,raiz,z,zx,zy,raiz_max,z_max
         real(dp) :: deno,numx0,numy0,tx,ty,txron,tyron,argx,argy
         real(dp), parameter :: pi=3.1415926535_dp !Buscar si estoy siendo redundante
@@ -379,7 +380,7 @@ contains
         delta=2.54_dp/setup_global%nlp; sdi=setup_global%di/2.0_dp; c=1.0_dp/rc
         cont=0
 
-        open(40,file=trim(NomArc),status='replace')
+        !open(40,file=trim(NomArc),status='replace')
            j=0; cont=0
         do i=-setup_global%np,setup_global%np 
             cont=cont+1
@@ -405,10 +406,10 @@ contains
             txron=x+(z_max-z)*numx0/deno; tyron=y+(z_max-z)*numy0/deno
             argx=(2.0_dp*pi*tx/delta); argy=(2.0_dp*pi*tx/delta)
 
-            write(40,*) txron,(dcos(argx)+1)/2  
-            val_sim1(cont,1)= txron; val_sim1(cont,2)= (dcos(argx)+1)/2  
+            !write(40,*) txron,(dcos(argx)+1)/2  
+            val_sim(cont,1)= txron; val_sim(cont,2)= (dcos(argx)+1)/2  
         enddo
-        close(40)
+        !close(40)
     end subroutine fila_diam_ronchigrama_simulado_cos
 
     subroutine fila_diam_ronchigrama_simulado_bin(rc,k,NomArc)
@@ -513,21 +514,23 @@ contains
     endsubroutine grafica_completo
 
     !Comparación
-    subroutine dif_cuadrados(sumatoria)
+    subroutine dif_cuadrados(arreglo_base,arreglo_iterado,sumatoria)
+        implicit none
+        real(dp), intent(in) :: arreglo_base(:,:), arreglo_iterado(:,:)
         real(dp), intent(out) ::  sumatoria
-        real(dp) :: y1,x2,y2
+        real(dp) :: y1,y2
         integer :: i
 
         sumatoria=0.0_dp
         !open(40,file="Sim1.txt",status='old',action='read')
-        open(41,file="Sim2.txt",status='old',action='read')
+        !open(41,file="Sim2.txt",status='old',action='read')
         do i = 1, 2*setup_global%np+1
-            val_sim1(i,2)=y2; read(41,*) x2,y2
+            y1= arreglo_base(i,2); y2 = arreglo_iterado(i,2)
             
             sumatoria = sumatoria + (y2-y1)**2
         end do
         !close(40)
-        close(41)
+        !close(41)
         
     end subroutine dif_cuadrados
 
