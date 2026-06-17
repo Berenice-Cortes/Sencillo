@@ -7,6 +7,7 @@ program sencillo
 
     Nombre_Archivo='sim1.txt'
     call leer_parametros_simulacion()
+        allocate(val_sim1(2*setup_global%np+1,2),val_sim2(2*setup_global%np+1,2))
     call numero_azar(rc,k)
     !Registrar numero al azar
     call ronchigrama_simulado_bin(rc,k)
@@ -17,8 +18,8 @@ program sencillo
     sum_min=1000000.0_dp
 
     Nombre_Archivo='sim2.txt'
-    k0=-1.5d0;Delta_k=0.1d0; Num_Val_k_Probar=20;pasok=1
-    rc0=97.0d0;Delta_r=0.1d0;Num_Val_r_Probar=20;pasor=1
+    k0=-1.5d0;Delta_k=0.1d0; Num_Val_k_Probar=2;pasok=1
+    rc0=97.0d0;Delta_r=0.1d0;Num_Val_r_Probar=2;pasor=1
     do ir = 0,Num_Val_r_Probar,pasor
     do ik = 0,Num_Val_k_Probar,pasok
         rc = rc0 + dfloat(ir)*Delta_r; k = k0 + dfloat(ik)*Delta_k
@@ -36,5 +37,10 @@ program sencillo
     call ronchigrama_simulado_bin(rc_asc,k_asc)
     call grafica_completo(rc_asc,k_asc)
     call grafica_compar(rc_asc,k_asc)
+
+    write(*,*) "VALORES DE SIM1"
+    print*, val_sim1
+
+    deallocate(val_sim1,val_sim2)
 
 end program sencillo
