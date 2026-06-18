@@ -4,11 +4,14 @@ program sencillo
     real(dp) :: rc,k,sumacua,sum_min,k0,rc0,Delta_k,Delta_r,rc_asc,k_asc
     integer :: Num_Val_k_Probar,Num_Val_r_Probar,pasok,pasor,ir,ik
     character(len=20) :: Nombre_Archivo
+
+    call rutas_carpetas()!Modificar para poder introducir y crear el archivo url carpetas después
     
-    call leer_parametros_simulacion() !Leer de un archivo en carpeta in | Segunda fase hacer que se introduzca los valores desde la
-    ! terminal y pedir la modificación. Registrar los parametros. Devolver los parametros en la terminal.
+    call leer_parametros_simulacion() !Segunda fase hacer que se introduzca los valores desde la
+    ! terminal y pedir la modificación, si no evitar eso. Registrar los parametros. Devolver los parametros en la terminal.
     
-    allocate(val_sim1(2*setup_global%np+1,2),val_sim2(2*setup_global%np+1,2)) ! Esto es así hasta ahora porque es sim contra sim
+    allocate(val_sim1(2*setup_global%np+1,2),val_sim2(2*setup_global%np+1,2)) !Esto es así hasta ahora porque es sim contra sim
+    
     call numero_azar(rc,k) !Modifica para que podamos controlar los decimales devueltos. También para saber que forma usar al final
     !La que devuelve todos los parametros, o hacer una que devuelva solo lo que se le sumara el resultado de la subrutina
     

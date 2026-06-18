@@ -2,6 +2,12 @@ module mod_sencillo_fis
     implicit none
     integer, parameter :: dp = kind(0.0d0)
     real(dp), allocatable :: val_sim1(:,:), val_sim2(:,:)! Datos experimentales cargados en memoria
+
+    type :: url_rutas
+        character(len=80) :: ruta_datos
+    end type url_rutas
+
+    type(url_rutas) :: rutas
     
     ! Estructura para guardar la configuración óptica (evita variables globales)
     type :: parametros_arreglo
@@ -17,14 +23,21 @@ contains
 
     subroutine rutas_carpetas()
         implicit none
-
+        open(30,file='urlcarpetas.txt',status='old',action='read')
+        read(30,*) rutas%ruta_datos
+        close(30)
     endsubroutine
 
     subroutine leer_parametros_simulacion()
         implicit none
-        setup_global%di = 14.0_dp; setup_global%nlp = 50.0_dp; setup_global%z0= 99.5_dp
-        setup_global%alfa = 0.0_dp; setup_global%beta = 0.0_dp; setup_global%gamma= 99.5_dp
-        setup_global%phi=0.0_dp; setup_global%np=50
+        ! setup_global%di = 14.0_dp; setup_global%nlp = 50.0_dp; setup_global%z0= 99.5_dp
+        ! setup_global%alfa = 0.0_dp; setup_global%beta = 0.0_dp; setup_global%gamma= 99.5_dp
+        ! setup_global%np=50; setup_global%phi=0.0_dp
+        open(30,file=trim(rutas%ruta_datos),status='old',action='read')
+        read(30,*)
+        read(30,*) setup_global%di,setup_global%nlp,setup_global%z0,setup_global%alfa,setup_global%beta,setup_global%gamma,&
+        &setup_global%np,setup_global%phi
+        close(30)
     end subroutine leer_parametros_simulacion
 
     subroutine numero_azar(rc,k)

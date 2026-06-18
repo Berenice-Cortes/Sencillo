@@ -1,0 +1,2 @@
+Di,nlp,z0,alfa,beta,gamma,np,phi
+7.0d0,50,97.19d0,0.0d0,0.0d0,97.19d0,30,0.0401

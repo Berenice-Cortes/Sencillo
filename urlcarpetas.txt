@@ -1,0 +1,1 @@
+'/Users/berenicecortes/Tesis/ProgramasTesis/260525/sencillo/entrada/datos.txt'
