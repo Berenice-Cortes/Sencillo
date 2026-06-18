@@ -368,9 +368,8 @@ contains
         close(40)
     end subroutine fila_ronchigrama_simulado_bin
 
-    subroutine fila_diam_ronchigrama_simulado_cos(rc,k,NomArc,val_sim)
+    subroutine fila_diam_ronchigrama_simulado_cos_array(rc,k,val_sim)
         real(dp), intent(in) :: rc, k
-        character(len=20), intent(in) :: NomArc
         real(dp), intent(inout) :: val_sim(:,:)
         real(dp) :: delta,sdi,c,x,y,ra,raiz,z,zx,zy,raiz_max,z_max
         real(dp) :: deno,numx0,numy0,tx,ty,txron,tyron,argx,argy
@@ -410,6 +409,48 @@ contains
             val_sim(cont,1)= txron; val_sim(cont,2)= (dcos(argx)+1)/2  
         enddo
         !close(40)
+    end subroutine fila_diam_ronchigrama_simulado_cos_array
+
+    subroutine fila_diam_ronchigrama_simulado_cos(rc,k,NomArc)
+        real(dp), intent(in) :: rc, k
+        character(len=20), intent(in) :: NomArc
+        real(dp) :: delta,sdi,c,x,y,ra,raiz,z,zx,zy,raiz_max,z_max
+        real(dp) :: deno,numx0,numy0,tx,ty,txron,tyron,argx,argy
+        real(dp), parameter :: pi=3.1415926535_dp !Buscar si estoy siendo redundante
+        integer :: i,j,cont
+    
+        delta=2.54_dp/setup_global%nlp; sdi=setup_global%di/2.0_dp; c=1.0_dp/rc
+        cont=0
+
+        open(40,file=trim(NomArc),status='replace')
+           j=0; cont=0
+        do i=-setup_global%np,setup_global%np 
+            cont=cont+1
+
+            x=dfloat(i)*sdi/dfloat(setup_global%np)
+            y=dfloat(j)*sdi/dfloat(setup_global%np)
+
+            ra=dsqrt(x**2+y**2)
+
+            if (ra > sdi) cycle
+
+            raiz=sqrt(1.0_dp-(k+1.0_dp)*c*c*ra*ra)
+            z=(c*ra*ra/(1.0_dp+raiz)); zx=c*x/raiz; zy=c*y/raiz
+
+            raiz_max = sqrt(1.0_dp-(k+1.0_dp)*c*c*sdi*sdi)
+            z_max = (c*sdi*sdi)/(1.0_dp+raiz_max)
+
+            deno=(setup_global%gamma-z)*(1.0_dp-zx*zx-zy*zy)+2.0_dp*(zx*(x-setup_global%alfa)+zy*(y-setup_global%beta))
+            numx0=(x-setup_global%alfa)*(1.0_dp-zx*zx+zy*zy)-2.0_dp*zx*(zy*(y-setup_global%beta)+(setup_global%gamma-z))
+            numy0=(y-setup_global%beta)*(1.0_dp+zx*zx-zy*zy)-2.0_dp*zy*(zx*(x-setup_global%alfa)+(setup_global%gamma-z))
+
+            tx=x+(setup_global%z0-z)*numx0/deno; ty=y+(setup_global%z0-z)*numy0/deno
+            txron=x+(z_max-z)*numx0/deno; tyron=y+(z_max-z)*numy0/deno
+            argx=(2.0_dp*pi*tx/delta); argy=(2.0_dp*pi*tx/delta)
+
+            write(40,*) txron,(dcos(argx)+1)/2  
+        enddo
+        close(40)
     end subroutine fila_diam_ronchigrama_simulado_cos
 
     subroutine fila_diam_ronchigrama_simulado_bin(rc,k,NomArc)
