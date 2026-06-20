@@ -10,7 +10,7 @@ program sencillo
     call leer_parametros_simulacion() !Segunda fase hacer que se introduzca los valores desde la
     ! terminal y pedir la modificación, si no evitar eso. Registrar los parametros. Devolver los parametros en la terminal.
     
-    allocate(val_sim1(2*setup_global%np+1,2),val_sim2(2*setup_global%np+1,2)) !Esto es así hasta ahora porque es sim contra sim
+    allocate(val_sim1(2*setup_global%np+1,2),val_sim2(2*setup_global%np+1,2)) ! Esto es así hasta ahora porque es sim contra sim
     
     call numero_azar(rc,k) !Modifica para que podamos controlar los decimales devueltos. También para saber que forma usar al final
     !La que devuelve todos los parametros, o hacer una que devuelva solo lo que se le sumara el resultado de la subrutina
@@ -19,7 +19,7 @@ program sencillo
 
     call ronchigrama_simulado_bin(rc,k) !Tal vez después cambiar a arreglo para estos parametros
     
-    call grafica_completo(rc,k) 
+    call grafica_completo(rc,k) !Modificar para que el letrero pueda cambiar según la llamada. 
 
     call fila_diam_ronchigrama_simulado_cos_array(rc,k,val_sim1) !Seleccionar qué forma elegir para la simulación (dos subrutinas de 
     !simulación o una subrutina de simulación y otra de escritura)
@@ -30,8 +30,8 @@ program sencillo
     ! i=0; 
     sum_min=1000000.0_dp
 
-    k0=-1.5d0;Delta_k=0.1d0; Num_Val_k_Probar=3;pasok=1
-    rc0=97.0d0;Delta_r=0.1d0;Num_Val_r_Probar=3;pasor=1 !Lectura en txt datos in. Cambiar nombre de delta a paso y de paso a salto
+    k0=0.0d0;Delta_k=0.1d0; Num_Val_k_Probar=10;pasok=1
+    rc0=100.0d0;Delta_r=0.1d0;Num_Val_r_Probar=10;pasor=1 !Lectura en txt datos in. Cambiar nombre de delta a paso y de paso a salto
     !Registro de el paso, la busqueda, el numero de valores buscados.
     do ir = 0,Num_Val_r_Probar,pasor
     do ik = 0,Num_Val_k_Probar,pasok

@@ -40,15 +40,77 @@ contains
         close(30)
     end subroutine leer_parametros_simulacion
 
-    subroutine numero_azar(rc,k)
+    ! subroutine numero_azar(v1,v2)
+    !     !Ver si es mejor subrutina o una función, para dar rango y paso. 
+    !     implicit none
+    !     real(dp), intent(in):: val_in,num_decim,rango
+    !     real(dp), intent(out):: v1,v2
+    !     real(dp) :: a,b
+
+    !     call random_number(a); call random_number(b); 
+    !     write(*,'(A,F20.16)') 'Sin redondear Valor de a =', a
+    !     write(*,'(A,F20.17)') 'Sin redondear Valor de b =', b
+    !     ! Redondea a 4 decimales
+    !     a = anint(a * 10.0_dp) / 10.0_dp
+    !     b = anint(b * 10.0_dp) / 10.0_dp
+    !     write(*,'(A,F20.16)') 'Redondeado Valor de a =', a
+    !     write(*,'(A,F20.17)') 'Redondeado Valor de b =', b
+
+    !     v1 = 100.0_dp + a
+    !     v2 = 0.0_dp + b
+    ! endsubroutine numero_azar
+
+    subroutine decimal_azar(num_decim,d1,d2)
         !Ver si es mejor subrutina o una función, para dar rango y paso. 
         implicit none
-        real(dp), intent(inout):: rc,k
-        real(dp) :: a,b
+        real(dp), intent(in):: num_decim
+        real(dp), intent(out):: d1,d2
 
-        call random_number(a); call random_number(b); 
-        rc=100.0_dp+a*1.0_dp; k=-0.5_dp + b
-    endsubroutine numero_azar
+        call random_number(d1); call random_number(d2); 
+        write(*,'(A,F20.16)') 'Sin redondear Valor de a =', d1
+        write(*,'(A,F20.17)') 'Sin redondear Valor de b =', d2
+        ! Redondea a 4 decimales
+        d1 = anint(d1 * num_decim) / num_decim
+        d2 = anint(d2 * num_decim) / num_decim
+    endsubroutine decimal_azar
+
+    subroutine parameter_azar(num_decim,min_val,max_val,paramet)
+        !Ver si es mejor subrutina o una función, para dar rango y paso. 
+        implicit none
+        real(dp), intent(in):: num_decim,min_val,max_val
+        real(dp), intent(out):: paramet
+
+
+        call random_number(paramet);
+
+        paramet=min_val + paramet * (max_val - min_val)
+        write(*,'(A,F20.16)') 'Sin redondear Valor de a =', paramet
+
+        paramet=anint(paramet*num_decim)/num_decim
+    endsubroutine parameter_azar
+
+    function func_param_azar(cantidad_decim, min_val, max_val) result(paramet)
+        implicit none
+        ! Recibe el factor (10.0, 100.0, etc.), el mínimo y el máximo
+        integer, intent(in) :: cantidad_decim
+        real(dp), intent(in) :: min_val, max_val
+        real(dp) :: factor_decim
+        real(dp)             :: paramet
+        integer :: i
+        
+        ! 1. Genera el número aleatorio base en [0.0, 1.0)
+        call random_number(paramet)
+        
+        ! 2. Escala al rango físico real
+        paramet = min_val + paramet * (max_val - min_val)
+        
+        ! 3. Redondea usando tu factor basado en potencias de 10
+        factor_decim=1.0_dp
+        do i = 1, cantidad_decim
+            factor_decim=factor_decim*10 
+        end do
+        paramet = anint(paramet * factor_decim) / factor_decim
+    end function func_param_azar
 
     !Simulaciones
 
