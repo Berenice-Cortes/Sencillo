@@ -162,7 +162,7 @@ contains
     
         delta=2.54_dp/setup_global%nlp; sdi=setup_global%di/2.0_dp; c=1.0_dp/rc
 
-        open(40,file="ronchigrama_comp_bin.txt",status='replace')
+        open(40,file="salida/ronchigrama_comp_bin.txt",status='replace')
         do i=-setup_global%np,setup_global%np 
         do j=-setup_global%np,setup_global%np 
             x=dfloat(i)*sdi/dfloat(setup_global%np)
@@ -578,16 +578,16 @@ contains
         write(Valor_rc_str, '(F14.8)') rc; write(Valor_k_str, '(F12.8)') k    
         write(Valor_z_str, '(F12.8)') setup_global%z0
 
-        open(unit=30, file='grafica_comp.txt', status='replace')
+        open(unit=30, file='salida/grafica_comp.txt', status='replace')
         write(30,*) 'set xlabel "eje pixeles (cm)"'
         write(30,*) 'set ylabel "eje irradiancia (escala de grises)"'
         write(30,*) 'set size ratio 1'
         write(30,*) 'set title "Comparación z_0='//trim(Valor_z_str)//': sim1 desc, sim2 k='//trim(Valor_k_str)//' y rc='//trim(Valor_rc_str)//'"'
         write(30,*) 'set grid'
         write(30,*) 'set grid'
-        write(30,*) 'plot "sim1.txt" using 1:2 with lines title "sim1","sim2.txt" using 1:2 with lines'
+        write(30,*) 'plot "salida/sim1.txt" using 1:2 with lines title "sim1","salida/sim2.txt" using 1:2 with lines'
         close(30)
-      call system('gnuplot -p grafica_comp.txt')
+      call system('gnuplot -p salida/grafica_comp.txt')
     endsubroutine grafica_compar
 
     subroutine grafica_fila(rc,k)
@@ -608,28 +608,64 @@ contains
         call system('gnuplot -p Datos_Grafica_Ronchi_Fila.txt')
     endsubroutine grafica_fila
 
-    subroutine grafica_completo(rc,k)
+    subroutine grafica_completo(Valor_rc_str,Valor_k_str)
         implicit none
-        real(dp), intent(in) :: rc, k
-        character(len=72) :: Valor_rc_str, Valor_k_str, Valor_z_str
-
-        write(Valor_rc_str, '(F14.8)') rc; write(Valor_k_str, '(F12.8)') k  
+        character(len=72), intent(in) :: Valor_rc_str, Valor_k_str
+        character(len=72) :: Valor_z_str
+        character(len=200) :: texto_titulo
+        
         write(Valor_z_str, '(F12.8)') setup_global%z0  
+        
+        texto_titulo = 'set title "z_0=' // trim(adjustl(Valor_z_str)) //', k=' // trim(adjustl(Valor_k_str)) // &
+        ' y rc=' // trim(adjustl(Valor_rc_str)) // '"'
 
-        open(unit=30, file='Datos_Grafica_RonchiComp_bin.txt', status='replace')
+        open(unit=30, file='salida/Datos_Grafica_RonchiComp_bin.txt', status='replace')
         write(30,*) 'set term qt'
         write(30,*) 'set terminal qt font "Monaco,12"'
         write(30,*) 'set xlabel "eje x (cm)"'
         write(30,*) 'set ylabel "eje y (cm)"'
         write(30,*) 'set size ratio 1'
-        write(30,*) 'set title "z_0='//trim(Valor_z_str)//', k='//trim(Valor_k_str)//' y rc='//trim(Valor_rc_str)//'"'
+        write(30,*) trim(texto_titulo)
         write(30,*) 'set grid'
-        write(30,*) 'plot "ronchigrama_comp_bin.txt" ls 0 lc 16 notitle'
+        write(30,*) 'plot "salida/ronchigrama_comp_bin.txt" ls 0 lc 16 notitle'
         close(30)
-        call system('gnuplot -p Datos_Grafica_RonchiComp_bin.txt')
+        call system('gnuplot -p salida/Datos_Grafica_RonchiComp_bin.txt')
     endsubroutine grafica_completo
 
     !Comparación
+
+    subroutine reordenar_trenza(arreglo)
+        implicit none
+        real, intent(inout) :: arreglo(:)
+        real, allocatable :: nuevo(:)
+        integer :: n, centro, i, desplazamiento, signo
+
+        n = size(arreglo)
+        centro = (n + 1) / 2
+
+        allocate(nuevo(n))
+
+        ! 1. La primera posición del nuevo es el centro del arreglo
+        nuevo(1) = arreglo(centro)
+
+        ! 2. Llenamos el resto alternando derecha e izquierda
+        signo = 1            ! Empieza hacia la derecha (+1)
+        desplazamiento = 1    ! Distancia al centro
+
+        do i = 2, n
+            ! Calculamos el índice del arreglo que queremos tomar
+            ! Si i es par, vamos a la derecha. Si es impar, a la izquierda.
+            if (mod(i, 2) == 0) then
+                nuevo(i) = arreglo(centro + desplazamiento)
+            else
+                nuevo(i) = arreglo(centro - desplazamiento)
+                desplazamiento = desplazamiento + 1 ! Aumentamos la distancia tras un par Izq/Der
+            end if
+        end do
+
+        deallocate(nuevo)
+    end subroutine reordenar_trenza
+
     subroutine dif_cuadrados(arreglo_base,arreglo_iterado,sumatoria)
         implicit none
         real(dp), intent(in) :: arreglo_base(:,:), arreglo_iterado(:,:)
