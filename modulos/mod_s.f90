@@ -636,17 +636,18 @@ contains
 
     subroutine reordenar_trenza(arreglo)
         implicit none
-        real, intent(inout) :: arreglo(:)
-        real, allocatable :: nuevo(:)
+        real(dp), intent(inout) :: arreglo(:,:)
+        real(dp), allocatable :: nuevo(:,:)
         integer :: n, centro, i, desplazamiento, signo
 
-        n = size(arreglo)
-        centro = (n + 1) / 2
+        n = size(arreglo)/2
+        centro = (n + 1)/2
 
-        allocate(nuevo(n))
+        allocate(nuevo(n,2))
 
         ! 1. La primera posición del nuevo es el centro del arreglo
-        nuevo(1) = arreglo(centro)
+        nuevo(1,1) = arreglo(centro,1)
+        nuevo(1,2) = arreglo(centro,2)
 
         ! 2. Llenamos el resto alternando derecha e izquierda
         signo = 1            ! Empieza hacia la derecha (+1)
@@ -656,13 +657,22 @@ contains
             ! Calculamos el índice del arreglo que queremos tomar
             ! Si i es par, vamos a la derecha. Si es impar, a la izquierda.
             if (mod(i, 2) == 0) then
-                nuevo(i) = arreglo(centro + desplazamiento)
+                nuevo(i,1) = arreglo(centro + desplazamiento,1)
+                nuevo(i,2) = arreglo(centro + desplazamiento,2)
             else
-                nuevo(i) = arreglo(centro - desplazamiento)
+                nuevo(i,1) = arreglo(centro - desplazamiento,1)
+                nuevo(i,2) = arreglo(centro - desplazamiento,2)
                 desplazamiento = desplazamiento + 1 ! Aumentamos la distancia tras un par Izq/Der
             end if
         end do
 
+        !  open(10,file="ver_trenza_mod.txt",status="replace",action="write")
+        !  do i = 1, 2*setup_global%np+1
+        !     write(10,'(F20.16,F20.16)') nuevo(i,1), nuevo(i,2)
+        !  end do
+        ! close(10)
+
+        arreglo=nuevo
         deallocate(nuevo)
     end subroutine reordenar_trenza
 
@@ -678,7 +688,6 @@ contains
         !open(41,file="Sim2.txt",status='old',action='read')
         do i = 1, 2*setup_global%np+1
             y1= arreglo_base(i,2); y2 = arreglo_iterado(i,2)
-            
             sumatoria = sumatoria + (y2-y1)**2
         end do
         !close(40)

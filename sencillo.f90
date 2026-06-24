@@ -3,7 +3,7 @@ program sencillo
     implicit none
     real(dp) :: rc,k,sumacua,sum_min,k0,rc0,paso_k,paso_r,rc_asc,k_asc,min_val_rc,max_val_rc,min_val_k,max_val_k
     integer :: cantidad_decimr,cantidad_decimk, valores(8)
-    integer :: Num_Val_k_Probar,Num_Val_r_Probar,saltok,saltor,ir,ik
+    integer :: Num_Val_k_Probar,Num_Val_r_Probar,saltok,saltor,ir,ik,i
     character(len=20) :: Nombre_Archivo
     character(len=64) :: formato_dinamico
     character(len=4)  :: c_dec_strr,c_dec_strk
@@ -55,6 +55,13 @@ program sencillo
     
     call fila_diam_ronchigrama_simulado_cos_array(rc,k,val_sim1) !Seleccionar qué forma elegir para la simulación (dos subrutinas de 
     !simulación o una subrutina de simulación y otra de escritura)
+    call reordenar_trenza(val_sim1)
+
+    open(10,file="ver_trenza.txt",status="replace",action="write")
+    do i = 1, 2*setup_global%np+1
+        write(10,'(F20.16,F20.16)') val_sim1(i,1), val_sim1(i,2)
+    end do
+    close(10)
 
     Nombre_Archivo='salida/sim1.txt'
     call fila_diam_ronchigrama_simulado_cos(rc,k,Nombre_Archivo)
@@ -82,7 +89,9 @@ program sencillo
     do ir = 0,Num_Val_r_Probar,saltor
     do ik = 0,Num_Val_k_Probar,saltok
         rc = rc0 + dfloat(ir)*paso_r; k = k0 + dfloat(ik)*paso_k
+
         call fila_diam_ronchigrama_simulado_cos_array(rc,k,val_sim2)
+        call reordenar_trenza(val_sim2)
         call dif_cuadrados(val_sim1,val_sim2,sumacua) !Modulo de sumacua. Comparar del centro a los costados
         
         if(sumacua<sum_min) then 
@@ -97,7 +106,7 @@ program sencillo
      &", valor sumacua=", sum_min
     close(51)
 
-    ! !call registro de rc y k optimos
+    !call registro de rc y k optimos
     write(*,*) rc_asc, k_asc, sum_min
     call ronchigrama_simulado_bin(rc_asc,k_asc)
     
@@ -123,5 +132,6 @@ program sencillo
      WRITE(51,'(A)') "------------------------------------------------------------------------------------------------------------------"
      WRITE(51,'(A)') "------------------------------------------------------------------------------------------------------------------"
     close(51)
+
     print*, "PROCESO FINALIZADO CON ÉXITO"
 end program sencillo
