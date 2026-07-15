@@ -1,7 +1,0 @@
- set xlabel "eje pixeles (cm)"
- set ylabel "eje irradiancia (escala de grises)"
- set size ratio 1
- set title "Comparación z_0= 99.19000000: sim1 desc, sim2 k=  0.17000000 y rc=  100.57000000"
- set grid
- set grid
- plot "salida/sim1.txt" using 1:2 with lines title "sim1","salida/sim2.txt" using 1:2 with lines

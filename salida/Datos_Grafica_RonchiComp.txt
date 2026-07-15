@@ -1,0 +1,12 @@
+ set term qt
+ set terminal qt font "Monaco,12"
+ set xlabel "eje x (cm)"
+ set ylabel "eje y (cm)"
+ set size ratio 1
+ set title "z_0=96.00000000, k=8.96000000 y rc=96.10000000"
+ set grid
+ set palette gray
+ set cblabel "Intensidad (z)"
+ set colorbox
+ unset key
+ plot "salida/ronchigrama_comp.txt" using 1:2:3 with points palette pt 7 ps 1 notitle

@@ -1,9 +1,0 @@
-cantidad decimales para rc: 
-2
-Parametros a buscar:
-rc | valor minimo, valor maximo:
-100, 110
-cantidad decimales para k: 
-2
-k |valor minimo , valor maximo:
--3.0, 1.0

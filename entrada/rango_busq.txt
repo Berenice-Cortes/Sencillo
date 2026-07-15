@@ -1,4 +1,0 @@
-rc_inicial,paso_rc,cantidad de valores a probar, saltos entre pasos
-100.0d0,0.01d0,1000,1
-k_inicial,paso_k,cantidad de valores a probar, saltos entre pasos
--3.50d0,0.01d0,1000,1

@@ -1,0 +1,96 @@
+Registro realizado el: 2026/07/14 23:15:34
+    Datos:
+  di,nlp,z0,alfa,beta,gama,phi,np:
+  **********   50.0000   96.0000    0.0000    0.0000   96.0000    0.0401  0600
+    Parámetros simulación:
+  valor de Rc=     96.10, valor de k=      8.95
+  Cantidad de decimales: decimales para r=2, decimales para k=2
+  Tiempo cpu de ejecucion:       1.5743040000 segundos
+  Tiempo real de reloj:     22.5784630000segundos
+Registro terminado el: 2026/07/14 23:15:57
+------------------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------
+Registro realizado el: 2026/07/14 23:18:50
+    Datos:
+  di,nlp,z0,alfa,beta,gama,phi,np:
+  **********   50.0000   96.0000    0.0000    0.0000   96.0000    0.0401  0600
+    Parámetros simulación:
+  valor de Rc=     96.10, valor de k=      8.56
+  Cantidad de decimales: decimales para r=2, decimales para k=2
+  Tiempo cpu de ejecucion:       1.5941940000 segundos
+  Tiempo real de reloj:     40.9614710000segundos
+Registro terminado el: 2026/07/14 23:19:31
+------------------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------
+Registro realizado el: 2026/07/14 23:32:07
+    Datos:
+  di,nlp,z0,alfa,beta,gama,phi,np:
+  **********   50.0000   96.0000    0.0000    0.0000   96.0000    0.0401  0060
+    Parámetros simulación:
+  valor de Rc=     96.10, valor de k=      8.50
+  Cantidad de decimales: decimales para r=2, decimales para k=2
+  Tiempo cpu de ejecucion:       0.0436640000 segundos
+  Tiempo real de reloj:     28.9507670000segundos
+Registro terminado el: 2026/07/14 23:32:36
+------------------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------
+Registro realizado el: 2026/07/14 23:32:46
+    Datos:
+  di,nlp,z0,alfa,beta,gama,phi,np:
+  **********   50.0000   96.0000    0.0000    0.0000   96.0000    0.0401  0200
+    Parámetros simulación:
+  valor de Rc=     96.10, valor de k=      8.96
+  Cantidad de decimales: decimales para r=2, decimales para k=2
+  Tiempo cpu de ejecucion:       0.2135370000 segundos
+  Tiempo real de reloj:     31.9849370000segundos
+Registro terminado el: 2026/07/14 23:33:18
+------------------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------
+Registro realizado el: 2026/07/14 23:34:17
+    Datos:
+  di,nlp,z0,alfa,beta,gama,phi,np:
+  **********   50.0000   96.0000    0.0000    0.0000   96.0000    0.0401  1000
+    Parámetros simulación:
+  valor de Rc=     96.50, valor de k=      8.00
+  Cantidad de decimales: decimales para r=2, decimales para k=2
+  Tiempo cpu de ejecucion:       4.2732620000 segundos
+  Tiempo real de reloj:     39.7289160000segundos
+Registro terminado el: 2026/07/14 23:34:57
+------------------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------
+Registro realizado el: 2026/07/14 23:44:58
+    Datos:
+  di,nlp,z0,alfa,beta,gama,phi,np:
+  **********   50.0000   96.0000    0.0000    0.0000   96.0000    0.0401  0100
+    Parámetros simulación:
+  valor de Rc=     96.10, valor de k=      8.50
+  Cantidad de decimales: decimales para r=2, decimales para k=2
+  Tiempo cpu de ejecucion:       0.0779030000 segundos
+  Tiempo real de reloj:     36.2726620000segundos
+Registro terminado el: 2026/07/14 23:45:34
+------------------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------
+Registro realizado el: 2026/07/14 23:47:40
+    Datos:
+  di,nlp,z0,alfa,beta,gama,phi,np:
+  **********   50.0000   96.0000    0.0000    0.0000   96.0000    0.0401  0100
+    Parámetros simulación:
+  valor de Rc=     96.30, valor de k=      8.50
+  Cantidad de decimales: decimales para r=2, decimales para k=2
+  Tiempo cpu de ejecucion:       0.0802070000 segundos
+  Tiempo real de reloj:     20.3241500000segundos
+Registro terminado el: 2026/07/14 23:48:00
+------------------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------
+Registro realizado el: 2026/07/14 23:51:25
+    Datos:
+  di,nlp,z0,alfa,beta,gama,phi,np:
+  **********   50.0000   96.0000    0.0000    0.0000   96.0000    0.0401  0100
+    Parámetros simulación:
+  valor de Rc=     96.10, valor de k=      8.96
+  Cantidad de decimales: decimales para r=2, decimales para k=2
+  Tiempo cpu de ejecucion:       0.0824760000 segundos
+  Tiempo real de reloj:     14.8828150000segundos
+Registro terminado el: 2026/07/14 23:51:39
+------------------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------

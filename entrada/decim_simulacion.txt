@@ -1,0 +1,4 @@
+cantidad decimales para rc: 
+2
+cantidad decimales para k: 
+2
