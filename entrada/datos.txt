@@ -1,2 +1,5 @@
 Di,nlp,z0,alfa,beta,gamma,np,phi
+<<<<<<< HEAD
  10.0d0,50,96.0d0,0.0d0,0.0d0,96.0d0,100,0.0401
+=======
+>>>>>>> 42de411 (Quitar archivos innecesarios)
