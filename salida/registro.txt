@@ -92,5 +92,38 @@ Registro realizado el: 2026/07/14 23:51:25
   Tiempo cpu de ejecucion:       0.0824760000 segundos
   Tiempo real de reloj:     14.8828150000segundos
 Registro terminado el: 2026/07/14 23:51:39
+=======
+Registro realizado el: 2026/07/09 07:06:29
+    Datos:
+  di,nlp,z0,alfa,beta,gama,phi,np:
+  7.00000000   50.0000   99.1900    0.0000    0.0000   99.1900    0.0401  0100
+    Parámetros secretos:
+  valor de Rc=    103.16, valor de k=     -2.98
+  Cantidad de decimales: decimales para r=2, decimales para k=2
+    Registro de datos de busqueda: 
+  Valores para Rc: rc_inicial=100.00000000, paso_rc=  0.01000000, cantidad de valores probados=1000, saltos entre pasos 1
+  Valores para K: k_inicial= -3.50000000, paso_k=  0.01000000, cantidad de valores k probados=1000, saltos entre pasos 1
+  Total de valores a probar 1000000
+                                        PARAMETROS OPTIMOS ENCONTRADOS: 
+  valor de Rc=103.1600000000, valor de k=   -2.9800000000, valor sumacua=  0.0000000000000000
+  Tiempo cpu de ejecucion:       9.0439950000 segundos
+  Tiempo real de reloj:     11.1137280000segundos
+Registro terminado el: 2026/07/09 07:06:40
 ------------------------------------------------------------------------------------------------------------------
 ------------------------------------------------------------------------------------------------------------------
+Registro realizado el: 2026/07/09 07:08:14
+    Datos:
+  di,nlp,z0,alfa,beta,gama,phi,np:
+  7.00000000   50.0000   99.1900    0.0000    0.0000   99.1900    0.0401  0100
+    Parámetros secretos:
+  valor de Rc=    103.37, valor de k=     -0.73
+  Cantidad de decimales: decimales para r=2, decimales para k=2
+    Registro de datos de busqueda: 
+  Valores para Rc: rc_inicial=100.00000000, paso_rc=  0.01000000, cantidad de valores probados=1000, saltos entre pasos 1
+  Valores para K: k_inicial= -3.50000000, paso_k=  0.01000000, cantidad de valores k probados=1000, saltos entre pasos 1
+  Total de valores a probar 1000000
+                                        PARAMETROS OPTIMOS ENCONTRADOS: 
+  valor de Rc=103.3700000000, valor de k=   -0.7300000000, valor sumacua=  0.0000000000000000
+  Tiempo cpu de ejecucion:       8.9971270000 segundos
+  Tiempo real de reloj:     10.2687360000segundos
+Registro terminado el: 2026/07/09 07:08:24
